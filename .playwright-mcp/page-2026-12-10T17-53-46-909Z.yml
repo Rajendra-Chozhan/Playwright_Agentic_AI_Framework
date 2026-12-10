@@ -1,0 +1,133 @@
+- generic [ref=f13e3]:
+  - generic:
+    - complementary [ref=f13e4]:
+      - navigation "Sidepanel" [ref=f13e5]:
+        - generic [ref=f13e6]:
+          - link [ref=f13e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f13e9]
+          - text: 
+        - generic [ref=f13e10]:
+          - generic [ref=f13e11]:
+            - generic [ref=f13e12]:
+              - textbox "Search" [ref=f13e15]
+              - button "" [ref=f13e16] [cursor=pointer]
+            - separator [ref=f13e18]
+          - list [ref=f13e19]:
+            - listitem [ref=f13e20]:
+              - link "Admin" [ref=f13e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f13e25]:
+              - link "PIM" [ref=f13e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f13e41]:
+              - link "Leave" [ref=f13e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f13e46]:
+              - link "Time" [ref=f13e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f13e54]:
+              - link "Recruitment" [ref=f13e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f13e62]:
+              - link "My Info" [ref=f13e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f13e70]:
+              - link "Performance" [ref=f13e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f13e80]:
+              - link "Dashboard" [ref=f13e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f13e85]:
+              - link "Directory" [ref=f13e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f13e90]:
+              - link "Maintenance" [ref=f13e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f13e96]:
+              - link "Claim" [ref=f13e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f13e105]:
+              - link "Buzz" [ref=f13e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f13e110]:
+      - generic [ref=f13e111]:
+        - generic [ref=f13e112]:
+          - text: 
+          - heading "Dashboard" [level=6] [ref=f13e114]
+        - link [ref=f13e116]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f13e117] [cursor=pointer]
+        - list [ref=f13e123]:
+          - listitem [ref=f13e124]:
+            - generic [ref=f13e125] [cursor=pointer]:
+              - img "profile picture" [ref=f13e126]
+              - paragraph [ref=f13e127]: lama e
+              - generic [ref=f13e128]: 
+      - navigation "Topbar Menu" [ref=f13e130]:
+        - list [ref=f13e131]:
+          - button "" [ref=f13e133] [cursor=pointer]
+  - generic [ref=f13e135]:
+    - generic [ref=f13e137]:
+      - generic [ref=f13e139]:
+        - generic [ref=f13e141]:
+          - generic [ref=f13e142]: 
+          - paragraph [ref=f13e143]: Time at Work
+        - separator [ref=f13e144]
+        - generic [ref=f13e146]:
+          - generic [ref=f13e147]:
+            - img "profile picture" [ref=f13e149]
+            - generic [ref=f13e150]:
+              - paragraph [ref=f13e151]: Punched In
+              - paragraph [ref=f13e152]: "Punched In: Today at 10:09 AM (GMT -7)"
+          - generic [ref=f13e153]:
+            - generic [ref=f13e154]: 0h 58m Today
+            - button "" [ref=f13e155] [cursor=pointer]
+          - separator [ref=f13e157]
+          - generic [ref=f13e158]:
+            - generic [ref=f13e159]:
+              - paragraph [ref=f13e160]: This Week
+              - paragraph [ref=f13e161]: Dec 07 - Dec 13
+            - generic [ref=f13e162]:
+              - generic [ref=f13e163]: 
+              - paragraph [ref=f13e164]: 0h 14m
+      - generic [ref=f13e168]:
+        - generic [ref=f13e170]:
+          - generic [ref=f13e171]: 
+          - paragraph [ref=f13e172]: My Actions
+        - separator [ref=f13e173]
+        - generic [ref=f13e175]:
+          - img "No Content" [ref=f13e176]
+          - paragraph [ref=f13e177]: No Pending Actions to Perform
+      - generic [ref=f13e179]:
+        - generic [ref=f13e181]:
+          - generic [ref=f13e182]: 
+          - paragraph [ref=f13e183]: Quick Launch
+        - separator [ref=f13e184]
+      - generic [ref=f13e188]:
+        - generic [ref=f13e190]:
+          - generic [ref=f13e191]: 
+          - paragraph [ref=f13e192]: Buzz Latest Posts
+        - separator [ref=f13e193]
+      - generic [ref=f13e197]:
+        - generic [ref=f13e198]:
+          - paragraph [ref=f13e203]: Employees on Leave Today
+          - generic [ref=f13e204] [cursor=pointer]: 
+        - separator [ref=f13e205]
+      - generic [ref=f13e209]:
+        - generic [ref=f13e211]:
+          - generic [ref=f13e212]: 
+          - paragraph [ref=f13e213]: Employee Distribution by Sub Unit
+        - separator [ref=f13e214]
+      - generic [ref=f13e218]:
+        - generic [ref=f13e220]:
+          - generic [ref=f13e221]: 
+          - paragraph [ref=f13e222]: Employee Distribution by Location
+        - separator [ref=f13e223]
+    - generic [ref=f13e226]:
+      - paragraph [ref=f13e227]: OrangeHRM OS 5.9.1
+      - paragraph [ref=f13e228]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f13e229] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.

@@ -1,0 +1,20 @@
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Playwright
+node_modules/
+/test-results/*
+!/test-results/SCRUM-001-manual-exploratory-results.md
+!/test-results/SCRUM-001-healing-activities.md
+!/test-results/SCRUM-001-orangehrm-login-test-report.md
+!/test-results/evidence/
+/test-results/evidence/*
+!/test-results/evidence/*.png
+!/test-results/evidence/*.txt
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
