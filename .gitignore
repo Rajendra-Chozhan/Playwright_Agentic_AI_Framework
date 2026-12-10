@@ -10,6 +10,7 @@ node_modules/
 !/test-results/SCRUM-001-manual-exploratory-results.md
 !/test-results/SCRUM-001-healing-activities.md
 !/test-results/SCRUM-001-orangehrm-login-test-report.md
+!/test-results/SCRUM-001-orangehrm-login-test-report.html
 !/test-results/evidence/
 /test-results/evidence/*
 !/test-results/evidence/*.png

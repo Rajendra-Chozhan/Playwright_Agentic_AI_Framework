@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCRUM-001 OrangeHRM Login Test Report</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --line: #dfe4ec;
+      --pass: #2e7d32;
+      --fail: #c43d3d;
+      --skip: #d97706;
+      --surface: #ffffff;
+      --page: #f4f6fa;
+      --accent: #2457a6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 32px auto 48px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    h2 { margin: 0 0 16px; font-size: 18px; }
+    .meta, .subtle { color: var(--muted); }
+    .meta { display: grid; gap: 4px; font-size: 14px; }
+
+    .status {
+      flex: none;
+      min-width: 90px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      color: #fff;
+      background: var(--pass);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 18px;
+    }
+
+    .metric-card {
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .metric-label { color: var(--muted); font-size: 13px; }
+    .metric-value { margin-top: 8px; font-size: 32px; font-weight: 750; }
+    .metric-card.passed .metric-value { color: var(--pass); }
+    .metric-card.failed .metric-value { color: var(--fail); }
+    .metric-card.skipped .metric-value { color: var(--skip); }
+
+    .analytics {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .chart-wrap {
+      display: grid;
+      place-items: center;
+      min-height: 260px;
+    }
+
+    .pie {
+      width: 220px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: conic-gradient(var(--pass) 0 100%, var(--fail) 100%, var(--skip) 100%);
+      position: relative;
+    }
+
+    .pie::after {
+      content: "39/39";
+      position: absolute;
+      inset: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+      margin-top: 18px;
+      gap: 8px;
+    }
+
+    .legend-item { text-align: center; color: var(--muted); font-size: 13px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+
+    .health-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .health-item {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 14px;
+    }
+
+    .health-label { color: var(--muted); font-size: 13px; }
+    .health-value { margin-top: 6px; font-size: 24px; font-weight: 750; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    td { font-size: 14px; }
+
+    .badge {
+      display: inline-block;
+      min-width: 64px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      color: #fff;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge.pass { background: var(--pass); }
+    .badge.fail { background: var(--fail); }
+    .badge.skip { background: var(--skip); }
+
+    .browser-table td:not(:first-child), .browser-table th:not(:first-child) { text-align: center; }
+
+    @media (max-width: 850px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .analytics { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      main { width: min(100% - 20px, 1180px); }
+      .header { display: block; }
+      .status { display: inline-block; margin-top: 14px; }
+      .grid { grid-template-columns: 1fr; }
+      .health-grid { grid-template-columns: 1fr; }
+      th:nth-child(3), td:nth-child(3) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="header">
+      <div>
+        <h1>SCRUM-001 OrangeHRM Login Test Report</h1>
+        <div class="meta">
+          <span>Application: https://opensource-demo.orangehrmlive.com/web/index.php/auth/login</span>
+          <span>Execution date: 2026-12-10</span>
+          <span>Browsers: Chromium, Firefox, WebKit</span>
+        </div>
+      </div>
+      <div class="status">PASS</div>
+    </header>
+
+    <section class="grid" aria-label="Test summary">
+      <article class="card metric-card">
+        <span class="metric-label">Total Tests</span>
+        <strong class="metric-value">39</strong>
+      </article>
+      <article class="card metric-card passed">
+        <span class="metric-label">Passed</span>
+        <strong class="metric-value">39</strong>
+      </article>
+      <article class="card metric-card failed">
+        <span class="metric-label">Failed</span>
+        <strong class="metric-value">0</strong>
+      </article>
+      <article class="card metric-card skipped">
+        <span class="metric-label">Skipped</span>
+        <strong class="metric-value">0</strong>
+      </article>
+    </section>
+
+    <section class="analytics">
+      <article class="card">
+        <h2>Test Distribution</h2>
+        <div class="chart-wrap">
+          <div>
+            <div class="pie" role="img" aria-label="39 passed, 0 failed, 0 skipped"></div>
+            <div class="legend">
+              <div class="legend-item"><span class="dot" style="background:#2e7d32"></span>Passed: 39</div>
+              <div class="legend-item"><span class="dot" style="background:#c43d3d"></span>Failed: 0</div>
+              <div class="legend-item"><span class="dot" style="background:#d97706"></span>Skipped: 0</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Rates</h2>
+        <div class="health-grid">
+          <div class="health-item">
+            <div class="health-label">Pass Rate</div>
+            <div class="health-value">100%</div>
+            <div class="subtle">Passed / Executed Tests</div>
+          </div>
+          <div class="health-item">
+            <div class="health-label">Health Rate</div>
+            <div class="health-value">100%</div>
+            <div class="subtle">Passed / Total Tests</div>
+          </div>
+          <div class="health-item">
+            <div class="health-label">Failure Rate</div>
+            <div class="health-value">0%</div>
+            <div class="subtle">Failed / Executed Tests</div>
+          </div>
+          <div class="health-item">
+            <div class="health-label">Execution Rate</div>
+            <div class="health-value">100%</div>
+            <div class="subtle">Executed / Total Tests</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="card" style="margin-bottom:16px">
+      <h2>Browser Summary</h2>
+      <table class="browser-table">
+        <thead>
+          <tr><th>Browser</th><th>Total</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Pass Rate</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Chromium</td><td>13</td><td>13</td><td>0</td><td>0</td><td>100%</td></tr>
+          <tr><td>Firefox</td><td>13</td><td>13</td><td>0</td><td>0</td><td>100%</td></tr>
+          <tr><td>WebKit</td><td>13</td><td>13</td><td>0</td><td>0</td><td>100%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Test Cases</h2>
+      <table>
+        <thead>
+          <tr><th>Test Case</th><th>Scenario</th><th>Chromium</th><th>Firefox</th><th>WebKit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Login page load and controls</td><td>Verify title, URL, heading, fields, button, and demo credentials.</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td></tr>
+          <tr><td>Field behavior and masking</td><td>Verify editable username/password fields and password masking.</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td></tr>
+          <tr><td>Login button</td><td>Verify that the Login button is visible and enabled.</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td></tr>
+          <tr><td>Both fields empty</td><td>Submit with no credentials and verify two Required messages.</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td></tr>
+          <tr><td>Username empty</td><td>Enter a password but leave username empty; verify submission prevention.</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td></tr>
+          <tr><td>Password empty</td><td>Enter a username but leave password empty; verify submission prevention.</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td></tr>
+          <tr><td>Invalid username</td><td>Submit an unknown username and valid password; verify invalid alert.</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td></tr>
+          <tr><td>Invalid password</td><td>Submit a valid username and wrong password; verify invalid alert.</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td></tr>
+          <tr><td>Both credentials invalid</td><td>Submit unknown username and password; verify invalid alert.</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td></tr>
+          <tr><td>Valid login and logout</td><td>Login with Admin/admin123, verify dashboard, then log out.</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td></tr>
+          <tr><td>Protected route redirect</td><td>Open dashboard without authentication and verify login redirect.</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td></tr>
+          <tr><td>Credential case and whitespace</td><td>Verify exact field values for case changes and whitespace variants.</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td></tr>
+          <tr><td>Repeated invalid submissions</td><td>Submit multiple invalid credentials, then verify valid recovery login.</td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td><td><span class="badge pass">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
